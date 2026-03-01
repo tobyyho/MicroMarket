@@ -1,7 +1,5 @@
 <h1>{{title}}</h1>
 
-<h2>All Transactions</h2>
-
 <h2>Add Transaction</h2>
 
 {{#errors}}
@@ -36,6 +34,8 @@
 
 <hr>
 
+<h2>All Transactions</h2>
+
 <table border="1" cellpadding="6">
   <tr>
     <th>ID</th>
@@ -45,23 +45,34 @@
     <th>Date</th>
     <th>Payment</th>
     <th>Flagged</th>
+    <th>Actions</th>
   </tr>
 
-  {{#transactions}}
-  <tr>
-    <td>{{id}}</td>
-    <td>{{item_name}}</td>
-    <td>{{category}}</td>
-    <td>{{amount}}</td>
-    <td>{{purchase_date}}</td>
-    <td>{{payment_method}}</td>
-    <td>{{flagged}}</td>
-  </tr>
-  {{/transactions}}
+{{#transactions}}
+<tr>
+  <td>{{id}}</td>
+  <td>{{item_name}}</td>
+  <td>{{category}}</td>
+  <td>{{amount}}</td>
+  <td>{{purchase_date}}</td>
+  <td>{{payment_method}}</td>
+  <td>{{flagged}}</td>
+  <td>
+    <a href="/toggle/{{id}}">
+      {{#flagged}}Unflag{{/flagged}}
+      {{^flagged}}Flag{{/flagged}}
+    </a>
+    |
+    <a href="/delete/{{id}}" onclick="return confirm('Delete this transaction?');">
+      Delete
+    </a>
+  </td>
+</tr>
+{{/transactions}}
 
   {{^transactions}}
   <tr>
-    <td colspan="7">No transactions yet.</td>
+    <td colspan="8">No transactions yet.</td>
   </tr>
   {{/transactions}}
 </table>

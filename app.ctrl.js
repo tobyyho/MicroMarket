@@ -84,6 +84,31 @@ app.get("/", (req, res) => {
   });
 });
 
+app.get("/toggle/:id", (req, res) => {
+  const id = req.params.id;
+
+  db.get("SELECT flagged FROM transactions WHERE id = ?", [id], (err, row) => {
+    if (err || !row) return res.redirect("/");
+
+    const newFlag = row.flagged === 1 ? 0 : 1;
+
+    db.run(
+      "UPDATE transactions SET flagged = ? WHERE id = ?",
+      [newFlag, id],
+      () => res.redirect("/")
+    );
+  });
+});
+
+app.get("/delete/:id", (req, res) => {
+  const id = req.params.id;
+
+  db.run("DELETE FROM transactions WHERE id = ?", [id], () => {
+    res.redirect("/");
+  });
+});
+
+
 app.listen(3000, () => {
   console.log("Server running at http://localhost:3000");
 });
