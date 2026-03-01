@@ -72,10 +72,26 @@ app.post("/create", (req, res) => {
 });
 
 app.get("/", (req, res) => {
-  db.all("SELECT * FROM transactions ORDER BY id DESC", [], (err, rows) => {
-    if (err) {
-      return res.send("Database error: " + err.message);
-    }
+  let sql = "SELECT * FROM transactions";
+  const params = [];
+
+  // Filtering
+  if (req.query.category) {
+    sql += " WHERE category = ?";
+    params.push(req.query.category);
+  }
+
+  // Sorting
+  if (req.query.sort === "amount") {
+    sql += " ORDER BY amount DESC";
+  } else if (req.query.sort === "date") {
+    sql += " ORDER BY purchase_date DESC";
+  } else {
+    sql += " ORDER BY id DESC";
+  }
+
+  db.all(sql, params, (err, rows) => {
+    if (err) return res.send("Database error: " + err.message);
 
     res.render("home", {
       title: "MicroMarket",
