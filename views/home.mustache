@@ -1,0 +1,67 @@
+<h1>{{title}}</h1>
+
+<h2>All Transactions</h2>
+
+<h2>Add Transaction</h2>
+
+{{#errors}}
+<p style="color:red;">{{.}}</p>
+{{/errors}}
+
+<form method="POST" action="/create">
+  <label>Item Name:</label>
+  <input name="item_name" type="text" required>
+
+  <label>Category:</label>
+  <select name="category" required>
+    <option value="">Select...</option>
+    <option>Food</option>
+    <option>Transport</option>
+    <option>Shopping</option>
+    <option>Entertainment</option>
+    <option>Other</option>
+  </select>
+
+  <label>Amount:</label>
+  <input name="amount" type="text" required>
+
+  <label>Purchase Date:</label>
+  <input name="purchase_date" type="date" required>
+
+  <label>Payment Method:</label>
+  <input name="payment_method" type="text" required>
+
+  <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>ID</th>
+    <th>Item</th>
+    <th>Category</th>
+    <th>Amount</th>
+    <th>Date</th>
+    <th>Payment</th>
+    <th>Flagged</th>
+  </tr>
+
+  {{#transactions}}
+  <tr>
+    <td>{{id}}</td>
+    <td>{{item_name}}</td>
+    <td>{{category}}</td>
+    <td>{{amount}}</td>
+    <td>{{purchase_date}}</td>
+    <td>{{payment_method}}</td>
+    <td>{{flagged}}</td>
+  </tr>
+  {{/transactions}}
+
+  {{^transactions}}
+  <tr>
+    <td colspan="7">No transactions yet.</td>
+  </tr>
+  {{/transactions}}
+</table>
